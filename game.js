@@ -20,13 +20,13 @@ const TYPES = {
 const mult = (a, b) => TYPES[a].beats === b ? 1.5 : TYPES[b].beats === a ? 0.75 : 1;
 
 const MON = {
-  emberfox:  { name: 'Emberfox',  type: 'fire',  shape: 'quad',    c: [0xe8631c, 0xffd9a0], hp: 95,  atk: 15, spd: 2.8, rng: 1.7, ears: 1, tail: 1, skill: { name: 'Flame Burst',     kind: 'aoe',   mult: 1.8, cd: 7 } },
-  sproutle:  { name: 'Sproutle',  type: 'leaf',  shape: 'blob',    c: [0x5cb84a, 0xcdf19a], hp: 120, atk: 11, spd: 2.4, rng: 1.6, skill: { name: 'Soothing Spores', kind: 'heal', cd: 9 } },
-  aquibble:  { name: 'Aquibble',  type: 'water', shape: 'blob',    c: [0x2f8cf0, 0xb6e4ff], hp: 105, atk: 14, spd: 2.5, rng: 4.5, skill: { name: 'Aqua Jet',        kind: 'big',   mult: 3.2, cd: 6 } },
-  zapbit:    { name: 'Zapbit',    type: 'volt',  shape: 'quad',    c: [0xf2c21a, 0x6b4310], hp: 80,  atk: 17, spd: 3.1, rng: 4.5, ears: 2, tail: 1, skill: { name: 'Chain Bolt',      kind: 'aoe',   mult: 1.5, cd: 6 } },
-  stonk:     { name: 'Stonk',     type: 'rock',  shape: 'biped',   c: [0x9a8a72, 0x5e5240], hp: 170, atk: 13, spd: 2.0, rng: 1.8, size: 1.15, skill: { name: 'War Cry',       kind: 'rally', cd: 10 } },
-  gloomy:    { name: 'Gloomy',    type: 'ghost', shape: 'floater', c: [0x8a5cd6, 0xe0c8ff], hp: 85,  atk: 16, spd: 2.6, rng: 4.8, skill: { name: 'Shadow Ball',     kind: 'big',   mult: 3.0, cd: 6 } },
-  thornback: { name: 'Thornback', type: 'leaf',  shape: 'quad',    c: [0x3b8a3a, 0xe6d37a], hp: 130, atk: 14, spd: 2.3, rng: 1.7, tail: 1, plates: 1, skill: { name: 'Thorn Storm',     kind: 'aoe',   mult: 1.7, cd: 7 } }
+  emberfox:  { name: 'Emberfox',  type: 'fire',  shape: 'quad',    c: [0xe8631c, 0xffd9a0], hp: 95,  atk: 15, spd: 2.8, rng: 1.7, ears: 1, tail: 1, skills: [{ name: 'Flame Burst', kind: 'aoe', mult: 1.8, cd: 7 }, { name: 'Fire Fang', kind: 'big', mult: 2.6, cd: 5 }, { name: 'Blaze Rush', kind: 'stun', mult: 1.0, cd: 11 }] },
+  sproutle:  { name: 'Sproutle',  type: 'leaf',  shape: 'blob',    c: [0x5cb84a, 0xcdf19a], hp: 120, atk: 11, spd: 2.4, rng: 1.6, skills: [{ name: 'Soothing Spores', kind: 'heal', cd: 9 }, { name: 'Vine Whip', kind: 'big', mult: 2.4, cd: 5 }, { name: 'Bark Shield', kind: 'shield', cd: 12 }] },
+  aquibble:  { name: 'Aquibble',  type: 'water', shape: 'blob',    c: [0x2f8cf0, 0xb6e4ff], hp: 105, atk: 14, spd: 2.5, rng: 4.5, skills: [{ name: 'Aqua Jet', kind: 'big', mult: 3.2, cd: 6 }, { name: 'Tidal Wave', kind: 'aoe', mult: 1.6, cd: 8 }, { name: 'Bubble Shield', kind: 'shield', cd: 12 }] },
+  zapbit:    { name: 'Zapbit',    type: 'volt',  shape: 'quad',    c: [0xf2c21a, 0x6b4310], hp: 80,  atk: 17, spd: 3.1, rng: 4.5, ears: 2, tail: 1, skills: [{ name: 'Chain Bolt', kind: 'aoe', mult: 1.5, cd: 6 }, { name: 'Thunder Fang', kind: 'big', mult: 3.0, cd: 5 }, { name: 'Static Field', kind: 'stun', mult: 0.8, cd: 11 }] },
+  stonk:     { name: 'Stonk',     type: 'rock',  shape: 'biped',   c: [0x9a8a72, 0x5e5240], hp: 170, atk: 13, spd: 2.0, rng: 1.8, size: 1.15, skills: [{ name: 'War Cry', kind: 'rally', cd: 10 }, { name: 'Boulder Throw', kind: 'big', mult: 2.8, cd: 6 }, { name: 'Quake', kind: 'stun', mult: 1.2, cd: 11 }] },
+  gloomy:    { name: 'Gloomy',    type: 'ghost', shape: 'floater', c: [0x8a5cd6, 0xe0c8ff], hp: 85,  atk: 16, spd: 2.6, rng: 4.8, skills: [{ name: 'Shadow Ball', kind: 'big', mult: 3.0, cd: 6 }, { name: 'Haunt', kind: 'stun', mult: 0.8, cd: 10 }, { name: 'Soul Drain', kind: 'aoe', mult: 1.5, cd: 8 }] },
+  thornback: { name: 'Thornback', type: 'leaf',  shape: 'quad',    c: [0x3b8a3a, 0xe6d37a], hp: 130, atk: 14, spd: 2.3, rng: 1.7, tail: 1, plates: 1, skills: [{ name: 'Thorn Storm', kind: 'aoe', mult: 1.7, cd: 7 }, { name: 'Spike Charge', kind: 'big', mult: 2.8, cd: 6 }, { name: 'Leaf Guard', kind: 'shield', cd: 12 }] }
 };
 const ALL = Object.keys(MON);
 
@@ -44,7 +44,7 @@ const STAGES = [
   { name: 'Thunder Peaks',  lvl: 8,  pool: ['zapbit', 'stonk', 'emberfox'],       sky: 0xc9d8ec, top: 0x5a7aa8, sun: 0xf0f4ff, g: [0x8a97a6, 0xa2adbb], path: 0xd6dce6, kind: 'pine',    leaf: 0x2f6a55 },
   { name: 'Crystal Summit', lvl: 11, pool: ALL,                                    sky: 0xc2f6f2, top: 0x3aa6c8, sun: 0xf4ffff, g: [0x6fc9c0, 0x8ad8d0], path: 0xf2ffff, kind: 'crystal', leaf: 0x58b8c8 }
 ];
-const CAMP_ENV = { sky: 0xcfe8ff, top: 0x4f93e6, sun: 0xfff0d0 };
+const CAMP_ENV = { sky: 0xcfe8ff, top: 0x4f93e6, sun: 0xfff0d0, fn: 28, ff: 92 };
 const MAPW = 52, MAPH = 28;
 
 /* ---------- save ---------- */
@@ -100,7 +100,7 @@ const dome = new THREE.Mesh(new THREE.SphereGeometry(180, 32, 18), new THREE.Sha
 }));
 dome.renderOrder = -10; dome.frustumCulled = false; scene.add(dome);
 function setEnv(e) {
-  skyU.top.value.copy(C(e.top)); skyU.hor.value.copy(C(e.sky)); scene.fog.color.copy(C(e.sky));
+  skyU.top.value.copy(C(e.top)); skyU.hor.value.copy(C(e.sky)); scene.fog.color.copy(C(e.sky)); scene.fog.near = e.fn || 38; scene.fog.far = e.ff || 100;
   hemi.color.copy(C(e.top).lerp(C(0xffffff), 0.5)); hemi.groundColor.copy(C(0x6a7a44)); sun.color.copy(C(e.sun));
 }
 
@@ -472,10 +472,12 @@ let state = 'camp';          // camp | run | end
 const campGroup = new THREE.Group(); scene.add(campGroup);
 const CAMP = { pot: [0, 0], tent: [-8, -4], sign: [8.5, -3], pond: [6.5, 5.2] };
 function campH(x, z) {
-  const e = (x / 13) ** 2 + (z / 9) ** 2;
-  let y = Math.sin(x * 0.4) * Math.cos(z * 0.5) * 0.1 * Math.min(1, e * 3) + Math.sin(x * 0.9 + z * 0.7) * 0.03;
-  const d = Math.max(0, e - 0.82); y -= Math.min(16, d * d * 70 + d * 8);
+  const e = Math.sqrt((x / 15) ** 2 + (z / 11) ** 2);                       // 1 = edge of the flat clearing
+  const back = 0.45 + 0.55 * smooth(5, -14, z);                              // hills are higher behind and at the sides
+  let y = smooth(0.95, 2.3, e) * back * (3.0 + Math.sin(x * 0.11 + 1) * Math.cos(z * 0.13) * 2.2 + Math.sin(x * 0.31) * Math.sin(z * 0.27) * 0.8);
+  y += (Math.sin(x * 0.4) * Math.cos(z * 0.5) * 0.08 + Math.sin(x * 0.9 + z * 0.7) * 0.03) * smooth(0.25, 0.8, e);
   const pd = Math.hypot(x - CAMP.pond[0], z - CAMP.pond[1]); if (pd < 2.9) y -= Math.pow(1 - pd / 2.9, 0.7) * 0.6;
+  const ox = Math.max(0, Math.abs(x) - 62), oz = Math.max(0, Math.abs(z) - 48); y -= (ox + oz) * 0.9;
   return y;
 }
 const groundH = (x, z) => state === 'camp' ? campH(x, z) : mapH(x, z);
@@ -483,13 +485,15 @@ let potShake, stewMat, flames = [], fireLight, lanternLight, butterflies = [], b
 const STEW_Y = 1.95;
 function buildCampWorld() {
   const g = campGroup;
-  g.add(makeTerrain(44, 32, 0.5, campH, (x, y, z, ny, c) => {
+  g.add(makeTerrain(150, 120, 0.75, campH, (x, y, z, ny, c) => {
+    const e = Math.sqrt((x / 15) ** 2 + (z / 11) ** 2);
     c.setHex(0x5f9d3f).lerp(TMP2.setHex(0x7cb64a), wob(x, z)).offsetHSL(0, 0, (hash2(x, z) - 0.5) * 0.05);
+    c.lerp(TMP2.setHex(0x3f7a38), smooth(1.0, 1.9, e) * 0.75);
     const pd = Math.hypot(x, z); if (pd < 3.8) c.lerp(TMP2.setHex(0x9a7b55), smooth(3.8, 2.4, pd));
     const pa = Math.min(segDist(x, z, 0, 0, CAMP.tent[0], CAMP.tent[1]), segDist(x, z, 0, 0, CAMP.sign[0], CAMP.sign[1]));
     if (pa < 1.2) c.lerp(TMP2.setHex(0xa88a62), smooth(1.2, 0.5, pa) * 0.9);
     const pp = Math.hypot(x - CAMP.pond[0], z - CAMP.pond[1]); if (pp < 3.4 && pp > 2) c.lerp(TMP2.setHex(0xc9b685), smooth(3.4, 2.6, pp) * 0.8); if (pp < 2.2) c.setHex(0x6a5a40);
-    if (ny < 0.85 || y < -0.9) c.lerp(TMP2.setHex(0x7b6a55), clamp((0.95 - ny) * 3 + (-y - 0.4) * 0.5, 0, 1));
+    if (ny < 0.82) c.lerp(TMP2.setHex(0x7b6a55), clamp((0.92 - ny) * 3, 0, 1));
   }));
   // fire pit: stones, logs, flames, tripod, cauldron
   const fire = new THREE.Group(); g.add(fire);
@@ -535,19 +539,45 @@ function buildCampWorld() {
   g.add(waterMesh(CAMP.pond[0], -0.2, CAMP.pond[1], 2.6)); lilies(g, CAMP.pond[0], -0.2, CAMP.pond[1], 2.4, 7);
   for (let i = 0; i < 12; i++) { const a = rnd(0, 6.3), r = rnd(2.4, 3.1); rod(g, [CAMP.pond[0] + Math.cos(a) * r, -0.3, CAMP.pond[1] + Math.sin(a) * r], [CAMP.pond[0] + Math.cos(a) * r, rnd(0.6, 1.1), CAMP.pond[1] + Math.sin(a) * r], 0.02, M(0x4a7a30, { k: 'reed' })); }
   for (let i = 0; i < 14; i++) addRock(g, CAMP.pond[0] + Math.cos(i) * rnd(2.8, 3.4), -0.05, CAMP.pond[1] + Math.sin(i) * rnd(2.8, 3.4), rnd(0.2, 0.45), true);
-  // rim: forest + rocks + mushrooms
+  // surroundings: forest on gentle hills, rocks, mushrooms, fence, stepping stones, ingredient baskets, far mountains
+  const inView = (x, z) => z > 3 && Math.abs(x) < 11;
   const trees = [];
-  for (let i = 0; i < 60; i++) {
-    const a = rnd(0, 6.283), r = rnd(0.8, 0.98), x = Math.cos(a) * 13 * r, z = Math.sin(a) * 9 * r;
-    if (z > 4 && Math.abs(x) < 8) continue; if (Math.hypot(x - CAMP.pond[0], z - CAMP.pond[1]) < 4.5) continue;
-    trees.push([x, campH(x, z), z, rnd(0.8, 1.5)]);
+  for (let i = 0; i < 220; i++) {
+    const a = rnd(0, 6.283), r = rnd(1.08, 2.6), x = Math.cos(a) * 15 * r, z = Math.sin(a) * 11 * r;
+    if (inView(x, z) || Math.hypot(x - CAMP.pond[0], z - CAMP.pond[1]) < 4.5) continue;
+    trees.push([x, campH(x, z) - 0.08, z, rnd(0.9, 1.7) * (r > 1.8 ? 1.25 : 1)]);
   }
   g.add(buildForest(trees, 'oak', 0x4f9a3a));
-  for (let i = 0; i < 22; i++) { const a = rnd(0, 6.283), r = rnd(0.78, 0.95), x = Math.cos(a) * 13 * r, z = Math.sin(a) * 9 * r; addRock(g, x, campH(x, z) - 0.05, z, rnd(0.4, 1.1), Math.random() < 0.5); }
-  for (let i = 0; i < 16; i++) { const a = rnd(0, 6.283), r = rnd(0.5, 0.9), x = Math.cos(a) * 13 * r, z = Math.sin(a) * 9 * r; if (Math.hypot(x, z) > 4) mushroom(g, x, campH(x, z), z, rnd(0.8, 1.6)); }
-  const okC = () => { const x = rnd(-13, 13), z = rnd(-9, 9); if ((x / 13) ** 2 + (z / 9) ** 2 > 0.78) return null; if (Math.hypot(x, z) < 3.4 || Math.hypot(x - CAMP.pond[0], z - CAMP.pond[1]) < 2.8 || segDist(x, z, 0, 0, CAMP.tent[0], CAMP.tent[1]) < 0.9 || segDist(x, z, 0, 0, CAMP.sign[0], CAMP.sign[1]) < 0.9) return null; return [x, z]; };
-  g.add(grassPatch(save.q === 'low' ? 2500 : 9000, campH, okC, 0x5aa03a));
-  g.add(flowerPatch(save.q === 'low' ? 150 : 500, campH, okC, [0xff6b8a, 0xffe14a, 0xffffff, 0xb28aff, 0xff9a3a]));
+  for (let i = 0; i < 26; i++) { const a = rnd(0, 6.283), r = rnd(0.95, 1.7), x = Math.cos(a) * 15 * r, z = Math.sin(a) * 11 * r; if (inView(x, z)) continue; addRock(g, x, campH(x, z) - 0.1, z, rnd(0.5, 1.4), Math.random() < 0.5); }
+  for (let i = 0; i < 18; i++) { const a = rnd(0, 6.283), r = rnd(0.45, 1.1), x = Math.cos(a) * 15 * r, z = Math.sin(a) * 11 * r; if (Math.hypot(x, z) > 4.5 && Math.hypot(x - CAMP.pond[0], z - CAMP.pond[1]) > 3.6) mushroom(g, x, campH(x, z), z, rnd(0.8, 1.6)); }
+  const postM = M(0x7a5a38, { k: 'post', map: woodTex }); let prev = null;
+  for (let i = 0; i <= 15; i++) {
+    const a = Math.PI * (1.1 + i * 0.053), x = Math.cos(a) * 15.5, z = Math.sin(a) * 11.5, y = campH(x, z);
+    rod(g, [x, y - 0.1, z], [x, y + 1.4, z], 0.09, postM);
+    if (prev) [0.55, 1.05].forEach(h => rod(g, [prev[0], prev[1] + h, prev[2]], [x, y + h, z], 0.045, postM));
+    prev = [x, y, z];
+  }
+  [CAMP.tent, CAMP.sign].forEach(t => {
+    const n = Math.floor(Math.hypot(t[0], t[1]) / 1.15);
+    for (let i = 2; i < n - 1; i++) { const f = i / n, x = t[0] * f + rnd(-0.12, 0.12), z = t[1] * f + rnd(-0.12, 0.12); const st = mesh(g, CYL, rockM(0xa09a8c), x, campH(x, z) + 0.03, z, rnd(0.34, 0.46), 0.08, rnd(0.3, 0.42)); st.rotation.y = rnd(0, 3); st.castShadow = false; }
+  });
+  [[-5.4, 0.6, 0xff5a4a], [5.4, -0.4, 0x4aa8ff], [-1.8, 4.7, 0x5fd04a], [2.4, -4.7, 0xffd23f]].forEach(([x, z, col]) => {
+    const y = campH(x, z); mesh(g, CYL, M(0x9a7a4a, { k: 'basket', map: woodTex }), x, y + 0.22, z, 0.5, 0.44, 0.5);
+    for (let i = 0; i < 7; i++) ell(g, M(col, { k: 'ing' + col, roughness: 0.4 }), x + rnd(-0.28, 0.28), y + 0.5 + rnd(0, 0.15), z + rnd(-0.28, 0.28), 0.16);
+  });
+  for (let i = 0; i < 9; i++) {
+    const x = -95 + i * 24 + rnd(-6, 6), z = -78 + rnd(-6, 8), r = rnd(20, 32), h = rnd(30, 48), ry = rnd(0, 6);
+    const mt = new THREE.Mesh(CON, rockM(0x6a7488)); mt.scale.set(r, h, r); mt.position.set(x, h / 2 - 6, z); mt.rotation.y = ry; g.add(mt);
+    const sn = new THREE.Mesh(CON, M(0xf4f8ff, { k: 'snow', roughness: 0.8 })); sn.scale.set(r * 0.36, h * 0.36, r * 0.36); sn.position.set(x, h * 0.82 - 6, z); sn.rotation.y = ry; g.add(sn);
+  }
+  const okC = () => {
+    const x = rnd(-24, 24), z = rnd(-17, 17);
+    if (Math.sqrt((x / 15) ** 2 + (z / 11) ** 2) > 1.35) return null;
+    if (Math.hypot(x, z) < 3.4 || Math.hypot(x - CAMP.pond[0], z - CAMP.pond[1]) < 2.8 || segDist(x, z, 0, 0, CAMP.tent[0], CAMP.tent[1]) < 0.9 || segDist(x, z, 0, 0, CAMP.sign[0], CAMP.sign[1]) < 0.9) return null;
+    return [x, z];
+  };
+  g.add(grassPatch(save.q === 'low' ? 3000 : 11000, campH, okC, 0x5aa03a));
+  g.add(flowerPatch(save.q === 'low' ? 150 : 500, campH, () => { const p = okC(); return p && Math.sqrt((p[0] / 15) ** 2 + (p[1] / 11) ** 2) < 1.05 ? p : null; }, [0xff6b8a, 0xffe14a, 0xffffff, 0xb28aff, 0xff9a3a]));
   // butterflies
   for (let i = 0; i < 6; i++) {
     const b = new THREE.Group(), col = pick([0xffa0c0, 0xffe070, 0xa0d0ff, 0xffffff]), wm = new THREE.MeshBasicMaterial({ color: C(col), side: THREE.DoubleSide });
@@ -562,7 +592,7 @@ const hot = [
   { tab: 'exp',  txt: '🗺️ Expeditions', p: [8.5, 4.4, -3] }
 ];
 const labels = $('#labels');
-hot.forEach(h => { const b = document.createElement('button'); b.className = 'lab'; b.textContent = h.txt; b.onclick = () => openPanel(h.tab); h.el = b; labels.appendChild(b); });
+hot.forEach(h => { const b = document.createElement('button'); b.className = 'lab'; b.textContent = h.txt; b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); openPanel(h.tab); }); h.el = b; labels.appendChild(b); });
 
 function campTarget() {
   for (let i = 0; i < 25; i++) {
@@ -668,7 +698,7 @@ function renderPanel() {
     Object.keys(save.owned).forEach(id => {
       const o = save.owned[id], d = MON[id], m = statMul(o.lvl), ti = save.team.indexOf(id);
       grid.insertAdjacentHTML('beforeend', '<div class="card ' + (ti >= 0 ? 'sel' : '') + '" data-pick="' + id + '"><img src="' + portraits[id] + '"><div class="t"><h3>' + d.name + typeBadge(d.type) + (ti === 0 ? ' ⭐' : '') + '</h3>' +
-        '<small>Lv ' + o.lvl + ' · HP ' + Math.round(d.hp * m) + ' · ATK ' + Math.round(d.atk * m) + '</small><small>' + d.skill.name + '</small>' +
+        '<small>Lv ' + o.lvl + ' · HP ' + Math.round(d.hp * m) + ' · ATK ' + Math.round(d.atk * m) + '</small><small>' + d.skills.map(k => k.name).join(' · ') + '</small>' +
         '<div class="xp"><i style="width:' + (100 * o.xp / xpNeed(o.lvl)) + '%"></i></div></div></div>');
     });
   } else {
@@ -714,7 +744,7 @@ function makeUnit(id, lvl, team, x, z, boss, group) {
   const u = {
     id, d, team, lvl, mesh, bar, fill: bar.firstChild, x, z, hp, max: hp, atk: d.atk * m * (boss ? 1.25 : 1),
     spd: d.spd, rng: d.rng, rate: 1.1, atkCd: rnd(0, 0.8), alive: true, target: null, retarget: 0,
-    lunge: 0, flash: 0, skCd: rnd(1, 3), buff: 0, boss: !!boss, s, h: 2.7 * s, moving: false, ph: rnd(0, 6), dead: 0,
+    lunge: 0, flash: 0, skCds: [rnd(1, 3), rnd(2, 4), rnd(3, 5)], buff: 0, shield: 0, shieldT: 0, stun: 0, boss: !!boss, s, h: 2.7 * s, moving: false, ph: rnd(0, 6), dead: 0,
     group: group || null, face: team ? Math.PI / 2 : -Math.PI / 2, wx: x, wz: z, wwait: rnd(0, 3)
   };
   units.push(u); return u;
@@ -730,6 +760,7 @@ function hit(src, t, dmg, crit) {
   let d = dmg * mm * rnd(0.9, 1.1);
   if (!crit && Math.random() < 0.1) { crit = true; d *= 1.5; }
   d = Math.round(Math.max(1, d));
+  if (t.shield > 0) { const ab = Math.min(t.shield, d); t.shield -= ab; d -= ab; if (d <= 0) { floatNum(t, 'Blocked', 'heal'); beep(300, 0.05, 'triangle', 0.03); return; } }
   t.hp -= d; t.flash = 0.15;
   floatNum(t, d + (mm > 1 ? '!' : ''), crit ? 'crit' : '');
   burst(t.mesh.position, hex(TYPES[src.d.type].col), 5, 3);
@@ -758,13 +789,14 @@ function attack(u, t) {
     beep(520, 0.06, 'triangle', 0.03, 200);
   } else hit(u, t, dmg);
 }
-function useSkill(u) {
-  if (state !== 'run' || !u.alive || u.skCd > 0) return false;
-  const sk = u.d.skill, allies = living(true);
+function useSkill(u, i = 0) {
+  if (state !== 'run' || !u.alive || u.stun > 0 || u.skCds[i] > 0) return false;
+  const sk = u.d.skills[i], allies = living(true);
   const foes = living(false).filter(f => dist(u, f) < 14);
   const tgt = u.target && u.target.alive && dist(u, u.target) < 14 ? u.target : nearest(u, foes);
-  if (sk.kind !== 'heal' && sk.kind !== 'rally' && !tgt) return false;
-  u.skCd = sk.cd; u.lunge = 0.45;
+  const support = sk.kind === 'heal' || sk.kind === 'rally' || sk.kind === 'shield';
+  if (!support && !tgt) return false;
+  u.skCds[i] = sk.cd; u.lunge = 0.45;
   const col = hex(TYPES[u.d.type].col), atk = u.atk * (u.buff > 0 ? 1.4 : 1);
   if (sk.kind === 'heal') {
     allies.forEach(a => { const h = Math.round(a.max * 0.3); a.hp = Math.min(a.max, a.hp + h); floatNum(a, '+' + h, 'heal'); burst(a.mesh.position, 0x7dff7d, 10); });
@@ -772,8 +804,14 @@ function useSkill(u) {
   } else if (sk.kind === 'rally') {
     allies.forEach(a => { a.buff = 8; burst(a.mesh.position, 0xffd23f, 10); });
     ring(u.mesh.position, 0xffd23f, 7);
+  } else if (sk.kind === 'shield') {
+    allies.forEach(a => { a.shield = Math.round(a.max * 0.3); a.shieldT = 8; floatNum(a, 'Shield', 'heal'); burst(a.mesh.position, 0x8ad0ff, 8); });
+    ring(u.mesh.position, 0x8ad0ff, 7);
   } else if (sk.kind === 'big') {
     ring(tgt.mesh.position, col, 3); hit(u, tgt, atk * sk.mult, true);
+  } else if (sk.kind === 'stun') {
+    ring(tgt.mesh.position, col, 6);
+    foes.filter(f => dist(f, tgt) < 5).forEach(f => { hit(u, f, atk * sk.mult, true); if (f.alive) { f.stun = f.boss ? 1.2 : 2.5; floatNum(f, 'STUN', 'crit'); } });
   } else {
     ring(tgt.mesh.position, col, 6);
     foes.filter(f => dist(f, tgt) < 5).forEach(f => hit(u, f, atk * sk.mult, true));
@@ -851,8 +889,10 @@ function buildSkillBar() {
   const bar = $('#skills'); bar.innerHTML = '';
   units.filter(u => u.team).forEach((u, i) => {
     const e = document.createElement('div'); e.className = 'sk';
-    e.innerHTML = '<kbd>' + (i + 1) + '</kbd><img src="' + portraits[u.id] + '"><b>' + u.d.skill.name + '</b><div class="bar"><i></i></div><div class="cd"></div>';
-    e.onclick = ev => { ev.stopPropagation(); useSkill(u); }; u.card = e; bar.appendChild(e);
+    e.innerHTML = '<div class="top"><img src="' + portraits[u.id] + '"><div class="nm"><b>' + u.d.name + '</b><div class="bar"><i></i></div></div></div><div class="sbs">' +
+      u.d.skills.map((s, k) => '<div class="sb" data-k="' + k + '"><kbd>' + (i * 3 + k + 1) + '</kbd>' + s.name + '<div class="cd"></div></div>').join('') + '</div>';
+    e.querySelectorAll('.sb').forEach(sb => sb.onclick = ev => { ev.stopPropagation(); useSkill(u, +sb.dataset.k); });
+    u.card = e; bar.appendChild(e);
   });
 }
 function clearWorld() {
@@ -928,7 +968,7 @@ addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
   keys[k] = true;
-  if (state === 'run') { if (k === 'p') toggleAuto(); const i = parseInt(e.key) - 1, t = units.filter(u => u.team)[i]; if (t) useSkill(t); }
+  if (state === 'run') { if (k === 'p') toggleAuto(); const n = parseInt(e.key) - 1, t = units.filter(u => u.team)[Math.floor(n / 3)]; if (t && n >= 0) useSkill(t, n % 3); }
 });
 addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
 
@@ -964,12 +1004,17 @@ function fight(u, t, dt) {
 
 function autoSkills(allies, wild) {
   for (const a of allies) {
-    if (a.skCd > 0) continue;
-    const foes = wild.filter(f => f.group.aggro && dist(a, f) < 13), k = a.d.skill.kind;
-    if (k === 'heal') { if (foes.length && allies.some(x => x.hp < x.max * 0.65)) useSkill(a); }
-    else if (k === 'rally') { if (foes.length >= 2 || foes.some(f => f.boss)) useSkill(a); }
-    else if (k === 'aoe') { if (foes.length >= 2 || foes.some(f => f.boss)) useSkill(a); }
-    else if (foes.length) useSkill(a);
+    if (a.stun > 0) continue;
+    const foes = wild.filter(f => f.group.aggro && dist(a, f) < 13), boss = foes.some(f => f.boss);
+    a.d.skills.forEach((sk, i) => {
+      if (a.skCds[i] > 0 || !foes.length) return;
+      const k = sk.kind;
+      if (k === 'heal') { if (allies.some(x => x.hp < x.max * 0.65)) useSkill(a, i); }
+      else if (k === 'shield') { if (boss || allies.some(x => x.hp < x.max * 0.8)) useSkill(a, i); }
+      else if (k === 'rally' || k === 'aoe') { if (foes.length >= 2 || boss) useSkill(a, i); }
+      else if (k === 'stun') { if (foes.length >= 2 || boss || foes.some(f => f.hp > f.max * 0.6)) useSkill(a, i); }
+      else useSkill(a, i);
+    });
   }
 }
 
@@ -998,7 +1043,9 @@ function updateRun(dt) {
   for (const u of units) {
     if (!u.alive) continue;
     u.moving = false;
-    u.atkCd -= dt; u.skCd -= dt; u.buff -= dt; u.retarget -= dt; u.lunge -= dt; u.flash -= dt;
+    u.atkCd -= dt; for (let k = 0; k < 3; k++) u.skCds[k] -= dt; u.buff -= dt; u.retarget -= dt; u.lunge -= dt; u.flash -= dt;
+    if (u.shieldT > 0) { u.shieldT -= dt; if (u.shieldT <= 0) u.shield = 0; }
+    if (u.stun > 0) { u.stun -= dt; continue; }
     if (u.team) {
       if (u === leader && (ix || iz)) { const l = Math.hypot(ix, iz); moveTo(u, u.x + ix / l, u.z + iz / l, u.spd * 1.1, dt); continue; }
       if (u === leader && dest) { const d = moveTo(u, dest.x, dest.z, u.spd * 1.1, dt); if (d < 0.35) dest = null; continue; }
@@ -1049,8 +1096,10 @@ function updateRun(dt) {
   units.filter(u => u.team).forEach(u => {
     if (!u.card) return;
     u.card.querySelector('.bar i').style.width = Math.max(0, 100 * u.hp / u.max) + '%';
-    u.card.querySelector('.cd').style.height = (u.alive ? Math.max(0, u.skCd) / u.d.skill.cd * 100 : 100) + '%';
-    u.card.classList.toggle('ready', u.alive && u.skCd <= 0);
+    u.card.querySelectorAll('.sb').forEach((sb, k) => {
+      sb.querySelector('.cd').style.height = (u.alive ? Math.max(0, u.skCds[k]) / u.d.skills[k].cd * 100 : 100) + '%';
+      sb.classList.toggle('ready', u.alive && u.skCds[k] <= 0 && u.stun <= 0);
+    });
     u.card.classList.toggle('dead', !u.alive);
   });
   const boss = wild.find(w => w.boss);
@@ -1081,6 +1130,11 @@ function animateUnits(t, dt) {
     m.position.x += Math.sin(u.face) * fwd; m.position.z += Math.cos(u.face) * fwd;
     const sq = u.flash > 0 ? 0.88 : 1;
     m.scale.set(sc * (2 - sq), sc * sq, sc * (2 - sq));
+    if (u.shield > 0) {
+      if (!u.bub) { u.bub = new THREE.Mesh(SPH, new THREE.MeshStandardMaterial({ color: C(0x8ad0ff), transparent: true, opacity: 0.28, roughness: 0.1, depthWrite: false })); u.bub.position.y = 1.1; u.bub.scale.setScalar(1.6); m.add(u.bub); }
+      u.bub.visible = true;
+    } else if (u.bub) u.bub.visible = false;
+    if (u.stun > 0) m.rotation.z = Math.sin(t * 30) * 0.08; else m.rotation.z = 0;
     animParts(P, t, u.ph, walk, u.lunge);
     const [sx, sy, sz] = worldToScreen(u.x, gh + u.h + 0.3, u.z);
     const show = m.visible && sz < 1 && sx > -80 && sx < innerWidth + 80 && sy > -40 && sy < innerHeight + 40 && (u.team || u.group.aggro || u.hp < u.max || (leader && dist(u, leader) < 12));

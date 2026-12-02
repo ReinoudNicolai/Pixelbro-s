@@ -16,7 +16,7 @@ h1 span{color:#ffcf3f}
 .ing{background:#0007;border-radius:10px;padding:3px 9px;font-weight:700;font-size:14px;display:inline-flex;gap:5px;align-items:center}
 .dot{width:12px;height:12px;border-radius:3px;display:inline-block}
 #campHint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:14px;text-shadow:0 2px 0 #0008;padding:0 16px}
-.lab{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;font-size:18px;padding:.5em 1em;white-space:nowrap;animation:bob 2s ease-in-out infinite}
+.lab{position:absolute;transform:translate(-50%,-100%);touch-action:manipulation;pointer-events:auto;font-size:18px;padding:.5em 1em;white-space:nowrap;animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{margin-top:-6px}}
 
 /* modal */
@@ -92,3 +92,22 @@ h1 span{color:#ffcf3f}
 button.small{pointer-events:auto;padding:.3em .8em;font-size:14px;background:#3d4f8a;box-shadow:0 3px 0 #222d57}
 #auto{background:#3d4f8a;box-shadow:0 4px 0 #222d57}
 #auto.on{background:#2fae4f;box-shadow:0 4px 0 #17702f}
+
+/* fix: pressed label buttons used to lose their centering transform and jump away */
+.lab:active{transform:translate(-50%,-100%) translateY(3px)}
+.lab{touch-action:manipulation}
+
+/* three skills per creature */
+.sk{width:176px;padding:6px}
+.sk .top{display:flex;gap:6px;align-items:center}
+.sk .top img{width:44px;height:44px;margin:0}
+.sk .nm{flex:1;min-width:0;text-align:left}
+.sk .nm b{margin:0 0 3px;font-size:13px}
+.sbs{display:flex;gap:4px;margin-top:5px}
+.sb{flex:1;position:relative;overflow:hidden;border-radius:8px;background:#ffffff1f;border:2px solid #ffffff40;font-size:10px;line-height:1.1;min-height:44px;padding:11px 2px 2px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.sb kbd{position:absolute;top:0;left:3px;font-size:9px;opacity:.7}
+.sb .cd{position:absolute;left:0;right:0;top:0;background:#000b;height:0;pointer-events:none}
+.sb.ready{border-color:#ffd23f;box-shadow:0 0 8px #ffd23f}
+.sb:active{transform:scale(.95)}
+.sk.ready{border-color:#ffffff55;box-shadow:none}
+@media (max-width:640px){.sk{width:31vw;padding:4px}.sk .top img{width:32px;height:32px}.sb{font-size:8px;min-height:40px}#skills{gap:6px}}
