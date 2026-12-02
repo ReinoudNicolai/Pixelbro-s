@@ -10,24 +10,29 @@
 <canvas id="c"></canvas>
 <div id="overlay"></div>
 
-<div id="menu">
+<div id="camphud">
   <header>
     <h1>VOXEL <span>QUEST</span></h1>
-    <div id="ingr"></div>
+    <div class="right"><div id="ingr"></div><button id="qual" class="small"></button></div>
   </header>
-  <nav>
-    <button data-tab="exp" class="on">Expeditions</button>
-    <button data-tab="team">Team</button>
-    <button data-tab="cook">Cook</button>
-  </nav>
-  <section id="panel"></section>
+  <div id="labels"></div>
+  <div id="campHint">Cook food at the pot to attract new creatures, then pick an expedition at the signpost.</div>
+</div>
+
+<div id="menu" hidden>
+  <div class="modal">
+    <div class="mh"><h2 id="mtitle"></h2><button id="mclose">✕</button></div>
+    <section id="panel"></section>
+  </div>
 </div>
 
 <div id="hud" hidden>
-  <div id="info"><span id="stageName"></span><span id="waveName"></span><button id="flee">Flee</button></div>
+  <div id="info"><span id="stageName"></span><span id="waveName"></span><button id="auto" class="small"></button><button id="flee">Retreat</button></div>
+  <div id="help">WASD / arrows or tap the ground to move your leader · tap a portrait for its skill · P toggles auto-play</div>
   <div id="skills"></div>
 </div>
 
+<div id="toast" hidden></div>
 <div id="result" hidden></div>
 <div id="loading">Loading…</div>
 
