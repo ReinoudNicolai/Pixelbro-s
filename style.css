@@ -1,5 +1,5 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#9fd8ff;font-family:"Trebuchet MS","Segoe UI",sans-serif;color:#fff;user-select:none;touch-action:none}
+html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#9fd8ff;font-family:"Trebuchet MS","Segoe UI",sans-serif;color:#fff;user-select:none;touch-action:none}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #overlay{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 button{font:inherit;cursor:pointer;border:0;color:#fff;background:#ff8a3d;padding:.55em 1.1em;border-radius:12px;font-weight:700;box-shadow:0 4px 0 #b4561a;text-shadow:0 1px 0 rgba(0,0,0,.3)}
@@ -111,3 +111,23 @@ button.small{pointer-events:auto;padding:.3em .8em;font-size:14px;background:#3d
 .sb:active{transform:scale(.95)}
 .sk.ready{border-color:#ffffff55;box-shadow:none}
 @media (max-width:640px){.sk{width:31vw;padding:4px}.sk .top img{width:32px;height:32px}.sb{font-size:8px;min-height:40px}#skills{gap:6px}}
+
+/* fullscreen / notch safe areas */
+#camphud header,#info{padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+#skills{padding-bottom:env(safe-area-inset-bottom)}
+#fs2{padding:.3em .6em}
+
+/* v4: isometric camera controls, minimap, pause, QoL */
+#camctl{position:fixed;right:max(10px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:2}
+#camctl button{padding:.35em .55em;font-size:18px;min-width:40px;line-height:1}
+#mini{position:absolute;top:84px;left:max(10px,env(safe-area-inset-left));width:120px;height:120px;border-radius:12px;border:2px solid #ffffff55;background:#0a1428a0;pointer-events:none}
+#pause{position:fixed;inset:0;background:#000b;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;z-index:6}
+#pause[hidden]{display:none}
+#pause h2{font-size:44px;margin:0;text-shadow:0 4px 0 #0008}
+#result .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.sk.lead{border-color:#ffd23f}
+.sk .top{cursor:pointer}
+.hp{left:0;top:0;will-change:transform}
+#info{flex-wrap:wrap;gap:8px}
+@media (max-width:640px){#stageName{display:none}#info{font-size:14px}#mini{width:90px;height:90px;top:78px}#help{display:none}}
+#menu{z-index:4}#result{z-index:5}#toast{z-index:7}

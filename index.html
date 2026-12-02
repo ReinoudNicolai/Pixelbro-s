@@ -2,7 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Voxel Quest">
+<meta name="theme-color" content="#1b2447">
+<link rel="manifest" href="manifest.json">
 <title>Voxel Quest</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -10,10 +16,12 @@
 <canvas id="c"></canvas>
 <div id="overlay"></div>
 
+<div id="camctl"><button class="small" id="rotL" title="Rotate (Q)">↺</button><button class="small" id="rotR" title="Rotate (E)">↻</button><button class="small" id="zIn" title="Zoom in">＋</button><button class="small" id="zOut" title="Zoom out">－</button><button class="small" id="snd" title="Sound">🔊</button></div>
+
 <div id="camphud">
   <header>
     <h1>VOXEL <span>QUEST</span></h1>
-    <div class="right"><div id="ingr"></div><button id="qual" class="small"></button></div>
+    <div class="right"><div id="ingr"></div><button id="fs" class="small">⛶ Fullscreen</button><button id="qual" class="small"></button></div>
   </header>
   <div id="labels"></div>
   <div id="campHint">Cook food at the pot to attract new creatures, then pick an expedition at the signpost.</div>
@@ -27,11 +35,13 @@
 </div>
 
 <div id="hud" hidden>
-  <div id="info"><span id="stageName"></span><span id="waveName"></span><button id="auto" class="small"></button><button id="flee">Retreat</button></div>
-  <div id="help">WASD / arrows or tap the ground to move your leader · tap a portrait for its skill · P toggles auto-play</div>
+  <div id="info"><span id="stageName"></span><span id="waveName"></span><button id="auto" class="small"></button><button id="speed" class="small">⏩ x1</button><button id="pauseBtn" class="small">⏸</button><button id="fs2" class="small">⛶</button><button id="flee">Retreat</button></div>
+  <canvas id="mini" width="150" height="150"></canvas>
+  <div id="help">WASD / tap to move · Q/E rotate · scroll or pinch to zoom · P auto-play · Space pause · tap a portrait to make it leader</div>
   <div id="skills"></div>
 </div>
 
+<div id="pause" hidden><h2>PAUSED</h2><button id="resume">Resume</button><button id="pFlee">Retreat</button></div>
 <div id="toast" hidden></div>
 <div id="result" hidden></div>
 <div id="loading">Loading…</div>
